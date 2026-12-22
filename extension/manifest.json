@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyTrack — Job Application Saver",
+  "version": "1.0.0",
+  "description": "Save job and internship opportunities directly to your ApplyTrack dashboard. Never lose track of an opportunity.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "https://*.linkedin.com/*",
+    "https://*.internshala.com/*",
+    "https://*.naukri.com/*",
+    "https://*.wellfound.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Save to ApplyTrack",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  }
+}

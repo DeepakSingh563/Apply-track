@@ -4,8 +4,8 @@ const { connectDB, disconnectDB } = require('./config/db');
 
 async function startServer() {
   validateEnv();
-  await connectDB();
-  console.log('[DB] Connected to MongoDB');
+  const conn = await connectDB();
+  console.log(`[DB] Connected to MongoDB (database: ${conn.name})`);
 
   const server = app.listen(env.port, () => {
     console.log(`[API] ApplyTrack server listening on port ${env.port} (${env.nodeEnv})`);

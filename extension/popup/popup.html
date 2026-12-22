@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ApplyTrack</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <span class="brand-name">Apply<span class="brand-accent">Track</span></span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-settings-toggle" class="icon-btn" title="Server URL settings" aria-label="Settings">
+          ⚙
+        </button>
+        <button type="button" id="btn-logout" class="link-btn hidden">Sign out</button>
+      </div>
+    </header>
+
+    <!-- Collapsible API/Dashboard URL config -->
+    <section id="settings-panel" class="settings-panel hidden">
+      <div class="field">
+        <label for="cfg-api-url">Backend API URL</label>
+        <input type="url" id="cfg-api-url" placeholder="http://localhost:5000/api/v1" />
+      </div>
+      <div class="field">
+        <label for="cfg-dashboard-url">Web Dashboard URL</label>
+        <input type="url" id="cfg-dashboard-url" placeholder="http://localhost:5173" />
+      </div>
+      <div class="row-end">
+        <button type="button" id="btn-save-config" class="btn btn-secondary btn-sm">Save URLs</button>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Unauthenticated View -->
+      <section id="auth-view" class="hidden">
+        <h1 class="title">Save jobs in one click</h1>
+        <p class="subtitle">Sign in with your ApplyTrack account to clip opportunities directly from this page.</p>
+
+        <div id="auth-error" class="alert alert-error hidden"></div>
+
+        <form id="login-form" class="form">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required placeholder="you@college.edu" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter your password" autocomplete="current-password" />
+          </div>
+          <button type="submit" id="btn-login" class="btn btn-primary w-full">Sign in</button>
+        </form>
+
+        <div class="auth-footer">
+          <button type="button" id="btn-open-register" class="link-btn">Create an account</button>
+          <span class="dot">·</span>
+          <button type="button" id="btn-open-dashboard-unauth" class="link-btn">Open web dashboard</button>
+        </div>
+      </section>
+
+      <!-- Authenticated Job Saver View -->
+      <section id="save-view" class="hidden">
+        <div class="extract-banner" id="extract-banner">
+          <span id="extract-status">Reading page details…</span>
+          <button type="button" id="btn-reextract" class="link-btn">Re-scan</button>
+        </div>
+
+        <div id="save-error" class="alert alert-error hidden"></div>
+        <div id="save-success" class="alert alert-success hidden"></div>
+
+        <div id="duplicate-warning" class="alert alert-warning hidden">
+          <p class="dup-title">Already saved in ApplyTrack</p>
+          <p id="duplicate-desc" class="dup-desc"></p>
+          <div class="dup-actions">
+            <button type="button" id="btn-open-existing" class="btn btn-secondary btn-sm">Open existing</button>
+            <button type="button" id="btn-save-anyway" class="btn btn-warning btn-sm">Save anyway</button>
+          </div>
+        </div>
+
+        <form id="job-form" class="form">
+          <div class="field">
+            <label for="job-title">Job Title <span class="req">*</span></label>
+            <input id="job-title" type="text" required placeholder="e.g. Frontend Developer Intern" />
+          </div>
+
+          <div class="field">
+            <label for="job-company">Company Name <span class="req">*</span></label>
+            <input id="job-company" type="text" required placeholder="e.g. Razorpay" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="job-location">Location</label>
+              <input id="job-location" type="text" placeholder="Bengaluru / Remote" />
+            </div>
+            <div class="field">
+              <label for="job-salary">Salary / Stipend</label>
+              <input id="job-salary" type="text" placeholder="₹25,000/mo" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="job-platform">Platform</label>
+              <select id="job-platform">
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Internshala">Internshala</option>
+                <option value="Naukri">Naukri</option>
+                <option value="Wellfound">Wellfound</option>
+                <option value="Company Website">Company Website</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="job-type">Job Type</label>
+              <select id="job-type">
+                <option value="internship">Internship</option>
+                <option value="full-time">Full-time</option>
+                <option value="part-time">Part-time</option>
+                <option value="contract">Contract</option>
+                <option value="freelance">Freelance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="job-status">Status</label>
+              <select id="job-status">
+                <option value="saved">Saved</option>
+                <option value="applied">Applied</option>
+                <option value="assessment">Assessment</option>
+                <option value="interview">Interview</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="job-deadline">Deadline</label>
+              <input id="job-deadline" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="job-url">Job URL</label>
+            <input id="job-url" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label for="job-description">Job Description</label>
+            <textarea id="job-description" rows="3" placeholder="Extracted description — review and edit before saving..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="job-notes">Notes</label>
+            <input id="job-notes" type="text" placeholder="Optional referral or personal note..." />
+          </div>
+
+          <button type="submit" id="btn-save-job" class="btn btn-primary w-full">
+            Save Opportunity
+          </button>
+        </form>
+
+        <div class="footer-bar">
+          <span id="user-badge" class="user-badge"></span>
+          <button type="button" id="btn-open-dashboard" class="link-btn">Open dashboard →</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

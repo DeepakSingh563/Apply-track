@@ -15,6 +15,7 @@ const env = {
   isTest: process.env.NODE_ENV === 'test',
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/applytrack',
+  mongoDbName: (process.env.MONGO_DB_NAME || 'applytrack').trim(),
   jwtAccessSecret:
     process.env.JWT_ACCESS_SECRET ||
     (process.env.NODE_ENV === 'production' ? '' : 'dev-access-secret-change-in-production-32chars'),
