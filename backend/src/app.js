@@ -6,18 +6,20 @@ const morgan = require('morgan');
 const { env } = require('./config/env');
 const { sanitizeInput } = require('./middleware/sanitize.middleware');
 const { notFoundHandler, errorHandler } = require('./middleware/error.middleware');
+const { AppError } = require('./utils/AppError');
 const apiRoutes = require('./routes');
 
 function isOriginAllowed(origin) {
   if (!origin) return true; // curl, server-to-server, mobile apps
-  if (env.clientUrls.includes(origin)) return true;
+  const normalized = origin.trim().replace(/\/+$/, '');
+  if (env.clientUrls.includes(normalized)) return true;
 
-  if (env.extensionId && origin === `chrome-extension://${env.extensionId}`) {
+  if (env.extensionId && normalized === `chrome-extension://${env.extensionId}`) {
     return true;
   }
 
   // Allow unpacked Chrome extension origins only in development
-  if (!env.isProd && origin.startsWith('chrome-extension://')) {
+  if (!env.isProd && normalized.startsWith('chrome-extension://')) {
     return true;
   }
 
@@ -35,7 +37,7 @@ app.use(
       if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Origin not allowed by CORS policy'));
+      return callback(new AppError(`Origin not allowed by CORS policy: ${origin}`, 403));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
