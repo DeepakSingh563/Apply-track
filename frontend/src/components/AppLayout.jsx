@@ -179,13 +179,14 @@ export function AppLayout() {
               <Menu className="h-5 w-5" />
             </button>
 
-            <form onSubmit={handleSearch} className="relative hidden w-full max-w-sm sm:block">
+            <form onSubmit={handleSearch} className="relative flex-1 max-w-[180px] sm:max-w-sm">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search company or job title..."
+                placeholder="Search jobs..."
+                aria-label="Search company or job title"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-ink placeholder:text-slate-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
               />
             </form>
@@ -212,7 +213,9 @@ export function AppLayout() {
               >
                 <Bell className="h-4 w-4" />
                 {upcomingReminders.length > 0 && (
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-danger" />
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-white">
+                    {upcomingReminders.length > 9 ? '9+' : upcomingReminders.length}
+                  </span>
                 )}
               </button>
 

@@ -2,13 +2,32 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import api, { performRefresh, setAccessToken, setAuthFailureHandler } from '../services/api';
 
 const AuthContext = createContext(null);
+const SESSION_HINT_KEY = 'applytrack_has_session';
+
+function setSessionHint(active) {
+  try {
+    if (active) localStorage.setItem(SESSION_HINT_KEY, '1');
+    else localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    // Ignore storage quota/privacy mode errors
+  }
+}
+
+function getSessionHint() {
+  try {
+    return localStorage.getItem(SESSION_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => getSessionHint());
 
   const clearSession = useCallback(() => {
     setAccessToken(null);
+    setSessionHint(false);
     setUser(null);
   }, []);
 
@@ -17,12 +36,19 @@ export function AuthProvider({ children }) {
   }, [clearSession]);
 
   useEffect(() => {
+    if (!getSessionHint()) {
+      setLoading(false);
+      return undefined;
+    }
+
     let active = true;
     async function restoreSession() {
       try {
         const data = await performRefresh();
         if (active && data?.user) {
           setUser(data.user);
+        } else if (active) {
+          clearSession();
         }
       } catch {
         if (active) clearSession();
@@ -40,6 +66,7 @@ export function AuthProvider({ children }) {
     const res = await api.post('/auth/login', { ...credentials, clientType: 'web' });
     const { user: loggedInUser, accessToken } = res.data.data;
     setAccessToken(accessToken);
+    setSessionHint(true);
     setUser(loggedInUser);
     return loggedInUser;
   }, []);
@@ -48,6 +75,7 @@ export function AuthProvider({ children }) {
     const res = await api.post('/auth/register', { ...payload, clientType: 'web' });
     const { user: createdUser, accessToken } = res.data.data;
     setAccessToken(accessToken);
+    setSessionHint(true);
     setUser(createdUser);
     return createdUser;
   }, []);

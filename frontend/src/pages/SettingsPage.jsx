@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldAlert, Save, KeyRound } from 'lucide-react';
 import api, { getApiErrorMessage } from '../services/api';
@@ -38,6 +38,25 @@ export default function SettingsPage() {
 
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    setProfile({
+      name: user.name || '',
+      email: user.email || '',
+      avatarUrl: user.avatarUrl || '',
+      experienceLevel: user.experienceLevel || 'student',
+      preferredRoles: (user.preferences?.preferredRoles || []).join(', '),
+      preferredLocations: (user.preferences?.preferredLocations || []).join(', '),
+      timezone: user.preferences?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata',
+      notifications: {
+        inAppReminders: user.preferences?.notifications?.inAppReminders ?? true,
+        browserNotifications: user.preferences?.notifications?.browserNotifications ?? false,
+        deadlineReminders: user.preferences?.notifications?.deadlineReminders ?? true,
+        followUpReminders: user.preferences?.notifications?.followUpReminders ?? true,
+      },
+    });
+  }, [user]);
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();

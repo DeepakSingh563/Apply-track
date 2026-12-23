@@ -59,6 +59,17 @@ export default function ApplicationsPage() {
     setSearchInput(searchParams.get('search') || '');
   }, [searchParams]);
 
+  // Debounced live search when typing
+  useEffect(() => {
+    const current = searchParams.get('search') || '';
+    const trimmed = searchInput.trim();
+    if (trimmed === current) return undefined;
+    const timer = setTimeout(() => {
+      updateParam({ search: trimmed });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [searchInput, searchParams, updateParam]);
+
   const fetchApplications = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -138,6 +149,35 @@ export default function ApplicationsPage() {
         <button type="button" onClick={openAddModal} className="btn-primary">
           <Plus className="h-4 w-4" /> Add Application
         </button>
+      </div>
+
+      {/* Quick status pills */}
+      <div className="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          onClick={() => updateParam({ status: '' })}
+          className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+            status === ''
+              ? 'border-primary bg-primary text-white'
+              : 'border-slate-200 bg-white text-ink-secondary hover:bg-slate-50 hover:text-ink'
+          }`}
+        >
+          All
+        </button>
+        {APPLICATION_STATUSES.map((s) => (
+          <button
+            key={s.value}
+            type="button"
+            onClick={() => updateParam({ status: s.value })}
+            className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              status === s.value
+                ? 'border-primary bg-primary text-white'
+                : 'border-slate-200 bg-white text-ink-secondary hover:bg-slate-50 hover:text-ink'
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
       </div>
 
       {/* Filters Bar */}

@@ -58,6 +58,18 @@ export default function DashboardPage() {
 
   if (loading) return <PageLoader label="Loading dashboard..." />;
 
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const totalRecords = stats?.totalRecords ?? 0;
+  const pipelineStages = [
+    { key: 'saved', label: 'Saved', count: stats?.byStatus?.saved ?? 0, color: 'bg-slate-400' },
+    { key: 'applied', label: 'Applied', count: stats?.byStatus?.applied ?? 0, color: 'bg-primary' },
+    { key: 'assessment', label: 'Assessment', count: stats?.byStatus?.assessment ?? 0, color: 'bg-warning' },
+    { key: 'interview', label: 'Interview', count: stats?.byStatus?.interview ?? 0, color: 'bg-indigo-600' },
+    { key: 'offer', label: 'Offer', count: stats?.byStatus?.offer ?? 0, color: 'bg-success' },
+    { key: 'rejected', label: 'Rejected', count: stats?.byStatus?.rejected ?? 0, color: 'bg-danger' },
+  ];
+
   const statCards = [
     { label: 'Saved Opportunities', value: stats?.savedOpportunities ?? 0, icon: Bookmark, tint: 'text-slate-600 bg-slate-100' },
     { label: 'Submitted', value: stats?.totalSubmitted ?? 0, icon: Send, tint: 'text-primary bg-primary-soft' },
@@ -75,7 +87,7 @@ export default function DashboardPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink">
-            Hello, {user?.name?.split(' ')[0] || 'there'}
+            {greeting}, {user?.name?.split(' ')[0] || 'there'}
           </h1>
           <p className="mt-0.5 text-sm text-ink-secondary">
             Here&apos;s a live overview of your job and internship applications.
@@ -102,10 +114,10 @@ export default function DashboardPage() {
       {/* Stat Grid */}
       <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {statCards.map(({ label, value, icon: Icon, tint }) => (
-          <div key={label} className="card p-4">
-            <div className="flex items-center justify-between">
+          <div key={label} className="card p-4 transition-colors hover:border-slate-300">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-ink-secondary">{label}</span>
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${tint}`}>
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tint}`}>
                 <Icon className="h-4 w-4" />
               </span>
             </div>
@@ -113,6 +125,42 @@ export default function DashboardPage() {
           </div>
         ))}
       </section>
+
+      {/* Pipeline Overview Bar */}
+      {totalRecords > 0 && (
+        <section className="card p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">Application Pipeline</h2>
+            <span className="text-xs text-ink-secondary">{totalRecords} total tracked</span>
+          </div>
+          <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+            {pipelineStages.map((stage) =>
+              stage.count > 0 ? (
+                <Link
+                  key={stage.key}
+                  to={`/applications?status=${stage.key}`}
+                  title={`${stage.label}: ${stage.count}`}
+                  style={{ width: `${(stage.count / totalRecords) * 100}%` }}
+                  className={`${stage.color} transition-opacity hover:opacity-80`}
+                />
+              ) : null
+            )}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+            {pipelineStages.map((stage) => (
+              <Link
+                key={stage.key}
+                to={`/applications?status=${stage.key}`}
+                className="inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink"
+              >
+                <span className={`h-2 w-2 rounded-full ${stage.color}`} />
+                <span>{stage.label}</span>
+                <strong className="font-semibold text-ink">{stage.count}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Main Content Split */}
       <div className="grid gap-6 lg:grid-cols-3">
@@ -178,8 +226,38 @@ export default function DashboardPage() {
           )}
         </section>
 
-        {/* Upcoming Activities + Quick Actions */}
+        {/* Upcoming Activities + Active Interviews + Quick Actions */}
         <div className="space-y-6">
+          {upcoming.interviewApplications?.length > 0 && (
+            <section className="card">
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <h2 className="text-base font-semibold text-ink">Active Interviews</h2>
+                <Link
+                  to="/applications?status=interview"
+                  className="text-xs font-medium text-primary hover:underline"
+                >
+                  View all
+                </Link>
+              </div>
+              <ul className="space-y-2 p-4">
+                {upcoming.interviewApplications.map((app) => (
+                  <li key={app._id}>
+                    <Link
+                      to={`/applications/${app._id}`}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3 transition-colors hover:bg-indigo-50"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-ink">{app.jobTitle}</p>
+                        <p className="truncate text-[11px] text-ink-secondary">{app.company}</p>
+                      </div>
+                      <Calendar className="h-4 w-4 shrink-0 text-indigo-600" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="card">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
               <h2 className="text-base font-semibold text-ink">Upcoming Activities</h2>
