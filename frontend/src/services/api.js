@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+function resolveApiBaseUrl(rawValue) {
+  const cleaned = (rawValue || '').trim().replace(/\/+$/, '');
+  if (!cleaned) return '/api/v1';
+  if (/\/api\/v\d+$/i.test(cleaned)) return cleaned;
+  return `${cleaned}/api/v1`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 let accessToken = null;
 let onAuthFailure = null;
