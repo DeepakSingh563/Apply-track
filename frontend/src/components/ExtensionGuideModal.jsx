@@ -1,23 +1,23 @@
-import { Chrome, CheckCircle2, FolderOpen, ShieldCheck } from 'lucide-react';
+import { Chrome, CheckCircle2, Download, FolderOpen, ShieldCheck } from 'lucide-react';
 import { Modal } from './Modal';
 
 export function ExtensionGuideModal({ open, onClose }) {
   const steps = [
     {
+      title: 'Download & unzip the extension',
+      detail: 'Click "Download Extension (.zip)" below and extract it to a permanent folder on your computer.',
+    },
+    {
       title: 'Open Chrome Extensions page',
       detail: 'Navigate to chrome://extensions in Google Chrome and enable Developer mode in the top-right corner.',
     },
     {
-      title: 'Load the ApplyTrack extension',
-      detail: 'Click "Load unpacked" and select the extension/ folder from your ApplyTrack project directory.',
+      title: 'Load the extracted folder',
+      detail: 'Click "Load unpacked" and select the unzipped folder containing manifest.json.',
     },
     {
-      title: 'Sign in with your account',
-      detail: 'Click the ApplyTrack toolbar icon and sign in with the same email and password you use on the web app.',
-    },
-    {
-      title: 'Save jobs while browsing',
-      detail: 'Open any job on LinkedIn, Internshala, Naukri, Wellfound, or a company career site, review the extracted fields, and click Save.',
+      title: 'Sign in & save jobs anywhere',
+      detail: 'Pin ApplyTrack in your toolbar, sign in with your ApplyTrack account, and save jobs from LinkedIn, Internshala, Naukri, Wellfound, or career sites.',
     },
   ];
 
@@ -30,15 +30,24 @@ export function ExtensionGuideModal({ open, onClose }) {
       size="md"
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-3 rounded-lg border border-blue-100 bg-primary-soft p-3.5 text-sm text-slate-700">
-          <Chrome className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-          <div>
-            <p className="font-medium text-ink">Extension location</p>
-            <p className="mt-0.5 text-xs text-ink-secondary">
-              Built with Manifest V3 inside <code className="rounded bg-white px-1.5 py-0.5 text-primary">extension/</code> with
-              no build step required.
-            </p>
+        <div className="flex flex-col gap-3 rounded-lg border border-blue-100 bg-primary-soft p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <Chrome className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div>
+              <p className="text-sm font-semibold text-ink">ApplyTrack Extension v1.0</p>
+              <p className="mt-0.5 text-xs text-ink-secondary">
+                Pre-configured for your live ApplyTrack account — no build step required.
+              </p>
+            </div>
           </div>
+          <a
+            href="/downloads/applytrack-extension.zip"
+            download="applytrack-extension.zip"
+            className="btn-primary shrink-0 px-3.5 py-2 text-xs"
+          >
+            <Download className="h-4 w-4" />
+            Download (.zip)
+          </a>
         </div>
 
         <ol className="space-y-3">
@@ -71,8 +80,8 @@ export function ExtensionGuideModal({ open, onClose }) {
         </div>
 
         <div className="flex justify-end pt-2">
-          <button type="button" onClick={onClose} className="btn-primary">
-            Got it
+          <button type="button" onClick={onClose} className="btn-secondary">
+            Close
           </button>
         </div>
       </div>

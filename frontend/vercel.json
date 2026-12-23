@@ -30,7 +30,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|favicon\\.svg|_redirects).*)",
+      "source": "/((?!assets/|downloads/|favicon\\.svg|_redirects).*)",
       "destination": "/index.html"
     }
   ]

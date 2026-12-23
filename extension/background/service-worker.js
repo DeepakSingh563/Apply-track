@@ -6,8 +6,8 @@ chrome.runtime.onInstalled.addListener(() => {
     if (!res.config) {
       chrome.storage.local.set({
         config: {
-          apiBaseUrl: 'http://localhost:5000/api/v1',
-          dashboardUrl: 'http://localhost:5173',
+          apiBaseUrl: 'https://apply-track-mfc4.onrender.com/api/v1',
+          dashboardUrl: 'https://apply-track-ocyy.vercel.app',
         },
       });
     }

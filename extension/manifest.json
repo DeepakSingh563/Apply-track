@@ -10,6 +10,7 @@
     "notifications"
   ],
   "host_permissions": [
+    "https://apply-track-mfc4.onrender.com/*",
     "http://localhost:5000/*",
     "https://*.linkedin.com/*",
     "https://*.internshala.com/*",
@@ -33,5 +34,6 @@
   "background": {
     "service_worker": "background/service-worker.js",
     "type": "module"
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq1DqNC/eO4f11Z/pB41Kqn7KvUSIuGKKM9HFlntCu/J89472rqppgjw1VYtXdR0be5xfU5ZIb3auxwd5LW1e8OOhIFLyAzjkJipHuKIkN6QFLFnSEb63qsYVVlF+t5y59LUo5j19dfiOfZs70QvS8b8YGzocJRyqKCm8tgmG+SdTtybBJ+Z2FP4A6TCWVlZFMkgImnRK71U5qzTx/d6Wrlxnx6DwtXaVY15axOr4U/RHqv63S9hBUmj+k8kKeudIm/SHgNbLSlatbHwendnly0Bo+EBGRwJuC4XQGDJM+a3nvcMFuU1do46KmmMJPpbT6ujUu1HPRKS1cqhM6U9rjQIDAQAB"
 }

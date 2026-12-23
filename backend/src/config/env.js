@@ -25,7 +25,10 @@ const env = {
   jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN || '15m',
   jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
   clientUrls: parseOrigins(process.env.CLIENT_URL || 'http://localhost:5173'),
-  extensionId: (process.env.EXTENSION_ID || '').trim(),
+  extensionIds: (process.env.EXTENSION_ID || '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean),
 };
 
 function validateEnv() {

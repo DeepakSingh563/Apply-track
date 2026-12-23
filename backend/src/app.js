@@ -14,7 +14,9 @@ function isOriginAllowed(origin) {
   const normalized = origin.trim().replace(/\/+$/, '');
   if (env.clientUrls.includes(normalized)) return true;
 
-  if (env.extensionId && normalized === `chrome-extension://${env.extensionId}`) {
+  if (
+    env.extensionIds.some((id) => normalized === `chrome-extension://${id}`)
+  ) {
     return true;
   }
 
